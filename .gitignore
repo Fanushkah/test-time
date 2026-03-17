@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific ignores
+.godot/
+*.translation
+export_presets.cfg
+
+# Import cache
+.import/
+
+# Editor metadata
+*.uid
