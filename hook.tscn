@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://xmpvpnhkt3wo"]
+
+[ext_resource type="Script" uid="uid://ginaj8s1in3x" path="res://hook.gd" id="1_1mm2r"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ldsl7"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1mm2r"]
+
+[node name="hook" type="Area3D" unique_id=721705357]
+script = ExtResource("1_1mm2r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=438000387]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.04329306, 0)
+shape = SubResource("SphereShape3D_ldsl7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=311551222]
+mesh = SubResource("SphereMesh_1mm2r")
