@@ -1,6 +1,9 @@
 extends Node3D
 
 const hookScene = preload("res://hook.tscn")
+var grappleAnchor: Vector3 = Vector3.ZERO
+var is_grappling: bool = false
+
 @export var sensitivity: float = 0.003
 
 var pitch: float = 0.0
@@ -15,11 +18,25 @@ func _physics_process(delta: float) -> void:
 		)
 		query.exclude = [get_parent().get_rid()]
 		var result = space.intersect_ray(query)
+		
+		var hook = hookScene.instantiate()
+		get_tree().root.add_child(hook)
+		hook.global_position = cam.global_position
+		
 		if result:
-			var hook = hookScene.instantiate()
-			get_tree().root.add_child(hook)
-			hook.global_position = cam.global_position
 			hook.target = result.position
+		else:
+			hook.target = cam.global_position + (-cam.global_transform.basis.z * 100.0)
+		
+		hook.landed.connect(_on_hook_landed)
+		
+
+func _on_hook_landed(hookPosition: Vector3) -> void:
+	grappleAnchor = hookPosition
+	is_grappling = true
+	get_parent().grappleAnchor = hookPosition
+	get_parent().is_grappling = true
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
