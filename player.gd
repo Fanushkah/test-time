@@ -14,6 +14,9 @@ extends CharacterBody3D
 @export var airAcceleration: float = 8.0
 @export var airDeceleration: float = 4.0
 
+var grappleAnchor: Vector3 = Vector3.ZERO
+var isGrappling: bool = false
+
 @onready var debugLabel: Label = $"../CanvasLayer/DebugLabel"
 
 func _physics_process(delta: float) -> void:
@@ -50,7 +53,11 @@ func _physics_process(delta: float) -> void:
 		var decel = deceleration if is_on_floor() else airDeceleration
 		velocity.x = move_toward(velocity.x, 0, decel * delta)
 		velocity.z = move_toward(velocity.z, 0, decel * delta)
-
+	
+	if isGrappling:
+		var pullDirection = (grappleAnchor - global_position).normalized()
+		velocity += pullDirection * 20.0 * delta
+		
 	move_and_slide()
 
 #Game start mouse capture

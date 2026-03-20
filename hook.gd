@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	
 	if distance < 0.5:
 		emit_signal("landed", global_position)
-		#handle cleanup here later
+		set_physics_process(false)
 	else:
 		global_position += direction * speed * delta
 		
